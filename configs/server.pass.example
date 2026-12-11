@@ -1,0 +1,8 @@
+# Culvert server credentials example
+# Copy to server.pass, replace placeholders, chmod 600, never commit.
+#
+# Format: client_id = password
+# One entry per enabled [clients] key.
+
+site-a = <secret-site-a>
+site-b = <secret-site-b>

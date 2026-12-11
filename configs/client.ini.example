@@ -1,0 +1,21 @@
+# Culvert client example
+# Copy to client.ini and edit. Do not commit real credentials.
+
+[server]
+addr = 127.0.0.1
+port = 9000
+client_id = site-a
+
+[auth]
+# Use one of these:
+password_env = CULVERT_SITE_A_PASSWORD
+# password_file = ./site-a.pass
+
+[local]
+host = 127.0.0.1
+port = 8080
+
+[log]
+level = info
+file = ./culvert-client.log
+console = 1

@@ -1,0 +1,24 @@
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# Office temp files
+~$*
+
+# 编辑器
+.vscode/
+.idea/
+
+# 临时文件
+*.tmp
+
+# 构建目录
+build/
+build-*/
+cmake-build-*/
+
+# Source Insight 项目目录
+.si/

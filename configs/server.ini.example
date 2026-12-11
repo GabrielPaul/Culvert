@@ -1,0 +1,19 @@
+# Culvert server example
+# Copy to server.ini and edit. Do not commit real credentials.
+
+[server]
+listen_addr = 0.0.0.0
+control_port = 9000
+max_pairs = 8
+
+[clients]
+site-a = 1
+site-b = 1
+
+[auth]
+password_file = ./server.pass
+
+[log]
+level = info
+file = ./culvert-server.log
+console = 0
