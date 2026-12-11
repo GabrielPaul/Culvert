@@ -22,3 +22,6 @@ cmake-build-*/
 
 # Source Insight 项目目录
 .si/
+
+# release artifacts
+dist/

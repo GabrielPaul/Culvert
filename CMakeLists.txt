@@ -140,6 +140,7 @@ install(FILES
 )
 install(FILES LICENSE DESTINATION share/doc/culvert)
 install(FILES README.md DESTINATION share/doc/culvert)
+install(FILES README.zh-CN.md DESTINATION share/doc/culvert)
 install(FILES 3rdparty/iniparser/LICENSE
         DESTINATION share/doc/culvert
         RENAME LICENSE.iniparser)
@@ -175,4 +176,25 @@ if(CULVERT_BUILD_TESTS)
         set_tests_properties(early_t6 PROPERTIES LABELS "early;linux;slow")
     endif()
     set_tests_properties(early_t8 PROPERTIES RUN_SERIAL TRUE)
+endif()
+
+if(WIN32)
+    set(CPACK_GENERATOR "ZIP")
+    set(CPACK_PACKAGE_NAME "culvert")
+    set(CPACK_PACKAGE_VENDOR "Culvert")
+    set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
+    set(CPACK_PACKAGE_FILE_NAME
+        "culvert-v${PROJECT_VERSION}-win11-x64")
+    set(CPACK_PACKAGE_DIRECTORY "${CMAKE_BINARY_DIR}/dist")
+    set(CPACK_INCLUDE_TOPLEVEL_DIRECTORY ON)
+    set(CPACK_PACKAGE_CHECKSUM "SHA256")
+    set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE")
+    include(CPack)
+
+    add_custom_target(release_zip
+        COMMAND ${CMAKE_CPACK_COMMAND} -G ZIP
+        DEPENDS culvert
+        WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
+        COMMENT "Creating culvert-v${PROJECT_VERSION}-win11-x64.zip in ${CMAKE_BINARY_DIR}/dist"
+    )
 endif()
